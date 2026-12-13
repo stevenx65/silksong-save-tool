@@ -17,12 +17,12 @@ Restore Point 是外层再包一层 `saveGameData`。
 pip install pycryptodome UnityPy
 # 方式一：用已转储的语言表
 python silksong_save.py --loc-dir <loc_dump目录> --out out
-# 方式二：直接从游戏本体抽（默认 E:\Steam\steamapps\common\Hollow Knight Silksong）
-python silksong_save.py --game-dir "E:\Steam\steamapps\common\Hollow Knight Silksong" --out out
-# 方式三：两者都不给时自动找 loc_dump 或默认游戏目录
+# 方式二：直接从游戏本体抽
+python silksong_save.py --game-dir "<游戏安装目录>" --out out
+# 方式三：两者都不给时自动找 loc_dump 或常见游戏目录
 python silksong_save.py --out out
 # 指定存档
-python silksong_save.py --save "C:\...\user1.dat" --loc-dir ... --out out
+python silksong_save.py --save "<存档路径>\user1.dat" --loc-dir <loc_dump目录> --out out
 ```
 
 输出 `out/report.html`（标签页：物品栏背包 / 纹章 / 工具 / 图鉴 / 委托，委托可点开看条件）和 `out/report.json`。页面背景为官网官方图轮换。图片从 Hollow Knight Wiki 在线解析（可 `--no-images`），缓存默认写 `./images/`。
