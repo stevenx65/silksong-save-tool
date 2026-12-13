@@ -30,11 +30,11 @@ python silksong_save.py --save "C:\...\user1.dat" --loc-dir ... --out out
 ## 口径说明
 
 - **纹章全集 8 家族**：Hunter（含 Hunter_v2 进化形态）/ Wanderer / Reaper / Warrior(Beast) / Witch / Architect / Shaman / Seafarer（含 Seafarer_v2 进化，DLC）。存档 `ToolEquips` 有 10 条记录（8 家族 + 2 进化形态各自一条），页面按家族嵌套形态显示。当前纹章 `CurrentCrestID` 金边高亮。
-- **槽位着色**：红工具（攻击）/ 蓝工具（防御）/ 黄工具（探索）/ 白（丝技能，如 Silk Spear→Silkspear、Thread Sphere→Thread Storm，存档内部名与显示名不同，单独别名表）。空槽虚线，锁槽显示 🔒 Memory Locket。
-- **工具分母 62**：语言表 `*_NAME` 去掉纹章/UI 键和 13 个非工具键（地图奖励、成就弹窗等在 Bay 表里，含本作已删除的 Dustpillo 残留字符串）。其中含互斥变体与进化替换款（Curveclaw↔Curvesickle、Claw Mirror↔Mirrors、Druid's Eye↔Eyes、Silkshot 三形态另一处：同一 `SILKSHOT_NAME`），靠存档 `Tools.savedData` 判定已持有。工具计数不含丝技能。
+- **槽位着色**：红工具（攻击）/ 蓝工具（防御）/ 黄工具（探索）/ 白（丝技能，如 Silk Spear→Silkspear、Thread Sphere→Thread Storm）。
+- **工具分母 62**：语言表 `*_NAME` 去掉纹章/UI 键和 13 个非工具键（地图奖励、成就弹窗等在 Bay 表里，含本作已删除的 Dustpillo 残留字符串）。其中含互斥变体与进化替换款（Curveclaw↔Curvesickle、Claw Mirror↔Mirrors、Druid's Eye↔Eyes、Silkshot 三形态另一处：同一 `SILKSHOT_NAME`），靠存档 `Tools.savedData` 判定已持有。
 - **图鉴分母 266**：本机语言表 `NAME_*` 条目数（含 Sea of Sorrow DLC 新增条目如 Saltspore）。本体 Wiki 说 236 是不含 DLC 的口径，与存档 `EnemyJournalKillData` 按规范化内部键匹配。`HasBeenSeen` 是日志已查看标记，与击杀数无关；页面“已见”口径为 `HasBeenSeen 或 Kills>0`，生标记单列 `seen_in_journal`。
-- **背包**：念珠 `geo`、贝壳碎片 `ShellShards`、丝 `silk/silkMax`、面具 `health/maxHealth`、针等级 `nailUpgrades` → UI 表 `INV_NAME_NAIL{n}`、工具袋/工具包升级、工艺金属（已收集/已花费是两个布尔字段）、跳蚤（`SavedFlea_*` 真值计数）、地图（`Has*Map` 真值计数）。
-- **字段**：存档 `geo` 字段名沿用一代，实测是念珠数量。图鉴分母里的 Summoned Saviour（`ABYSS_MASS`）是钢铁灵魂专属，普通档看不到，图鉴分母含它。
+- **背包**：念珠 `geo`、贝壳碎片 `ShellShards`、丝 `silk/silkMax`、面具 `health/maxHealth`、针等级 `nailUpgrades` → UI 表 `INV_NAME_NAIL{n}`、工具袋/工具包升级、工艺金属、跳蚤（`SavedFlea_*` 真值计数）、地图（`Has*Map` 真值计数）。
+- **字段**：存档 `geo` 字段名沿用一代，实测是念珠数量。
 
 ## 备注
 
