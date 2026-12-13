@@ -39,5 +39,5 @@ python silksong_save.py --save "<存档路径>\user1.dat" --loc-dir <loc_dump目
 
 ## 备注
 
-- 工具颜色为手工查表（红 23 / 蓝 25 / 黄 14，合计 62 含 DLC Trextant 等；红表里的 Dustpillo 已被排除），查不到归为 unknown 单独分组。
+- 工具颜色为手工查表（红 23 / 蓝 25 / 黄 14，合计 62 含 DLC Trextant 等），查不到归为 unknown 单独分组。
 - 支持 Windows Steam 存档（已知 AES 格式）。
