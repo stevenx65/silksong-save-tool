@@ -35,7 +35,6 @@ python silksong_save.py --save "<存档路径>\user1.dat" --loc-dir <loc_dump目
 - **图鉴分母 266**：本机语言表 `NAME_*` 条目数（含 Sea of Sorrow DLC 新增条目如 Saltspore）。本体 Wiki 说 236 是不含 DLC 的口径，与存档 `EnemyJournalKillData` 按规范化内部键匹配。`HasBeenSeen` 是日志已查看标记，与击杀数无关；页面“已见”口径为 `HasBeenSeen 或 Kills>0`，生标记单列 `seen_in_journal`。
 - **背包**：念珠 `geo`、贝壳碎片 `ShellShards`、丝 `silk/silkMax`、面具 `health/maxHealth`、针等级 `nailUpgrades` → UI 表 `INV_NAME_NAIL{n}`、工具袋/工具包升级、工艺金属、跳蚤（`SavedFlea_*` 真值计数）、地图（`Has*Map` 真值计数）。
 - **委托**：存档内部名经别名表映射到 Quests 表的 `MQ_*` / `QUEST_*` 键，取官方中英标题、描述（达成条件）、交付说明和委托人地点；部分前置小记录官方表只有描述没有标题，保留英文原名。点开瓷砖可看条件弹窗。
-- **字段**：存档 `geo` 字段名沿用一代，实测是念珠数量。
 
 ## 备注
 
