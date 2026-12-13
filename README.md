@@ -5,7 +5,7 @@
 ## 原理
 
 Team Cherry 存档格式：`.NET BinaryFormatter 头 (22B) + varint 长度 + Base64(AES-256-ECB 密文) + 尾字节 11`，
-密钥 `UKu52ePUBwetZ9wNX88o54dnfKRu0T1l`（与一代同）。解出即 JSON：`playerData` + `sceneData`。
+密钥 `UKu52ePUBwetZ9wNX88o54dnfKRu0T1l`。解出即 JSON：`playerData` + `sceneData`。
 Restore Point 是外层再包一层 `saveGameData`。
 
 官方中英文名来自游戏本体 `resources.assets` 里的 TextAsset 语言表（`EN_Tools/ZH_Tools/EN_Journal/ZH_Journal/EN_Bay/...`），
@@ -25,12 +25,12 @@ python silksong_save.py --out out
 python silksong_save.py --save "<存档路径>\user1.dat" --loc-dir <loc_dump目录> --out out
 ```
 
-输出 `out/report.html`（标签页：物品栏背包 / 纹章 / 工具 / 图鉴 / 委托，委托可点开看条件）和 `out/report.json`。页面背景为官网官方图轮换。图片从 Hollow Knight Wiki 在线解析（可 `--no-images`），缓存默认写 `./images/`。
+输出 `out/report.html` 和 `out/report.json`。图片从 Hollow Knight Wiki 在线解析（可 `--no-images`），缓存默认写 `./images/`。
 
 ## 口径说明
 
-- **纹章全集 8 家族**：Hunter（含 Hunter_v2 进化形态）/ Wanderer / Reaper / Warrior(Beast) / Witch / Architect / Shaman / Seafarer（含 Seafarer_v2 进化，DLC）。存档 `ToolEquips` 有 10 条记录（8 家族 + 2 进化形态各自一条），页面按家族嵌套形态显示。当前纹章 `CurrentCrestID` 金边高亮。
-- **槽位着色**：红工具（攻击）/ 蓝工具（防御）/ 黄工具（探索）/ 白（丝技能，如 Silk Spear→Silkspear、Thread Sphere→Thread Storm）。
+- **纹章全集 8 家族**：Hunter（含 Hunter_v2 进化形态）/ Wanderer / Reaper / Warrior(Beast) / Witch / Architect / Shaman / Seafarer（含 Seafarer_v2 进化，DLC）。存档 `ToolEquips` 有 10 条记录（8 家族 + 2 进化形态各自一条），页面按家族嵌套形态显示。
+- **槽位着色**：红工具（攻击）/ 蓝工具（防御）/ 黄工具（探索）/ 白（丝技能）。
 - **工具分母 62**：语言表 `*_NAME` 去掉纹章/UI 键和 13 个非工具键（地图奖励、成就弹窗等在 Bay 表里，含本作已删除的 Dustpillo 残留字符串）。其中含互斥变体与进化替换款（Curveclaw↔Curvesickle、Claw Mirror↔Mirrors、Druid's Eye↔Eyes、Silkshot 三形态另一处：同一 `SILKSHOT_NAME`），靠存档 `Tools.savedData` 判定已持有。
 - **图鉴分母 266**：本机语言表 `NAME_*` 条目数（含 Sea of Sorrow DLC 新增条目如 Saltspore）。本体 Wiki 说 236 是不含 DLC 的口径，与存档 `EnemyJournalKillData` 按规范化内部键匹配。`HasBeenSeen` 是日志已查看标记，与击杀数无关；页面“已见”口径为 `HasBeenSeen 或 Kills>0`，生标记单列 `seen_in_journal`。
 - **背包**：念珠 `geo`、贝壳碎片 `ShellShards`、丝 `silk/silkMax`、面具 `health/maxHealth`、针等级 `nailUpgrades` → UI 表 `INV_NAME_NAIL{n}`、工具袋/工具包升级、工艺金属、跳蚤（`SavedFlea_*` 真值计数）、地图（`Has*Map` 真值计数）。
