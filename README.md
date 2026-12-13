@@ -34,7 +34,7 @@ python silksong_save.py --save "<存档路径>\user1.dat" --loc-dir <loc_dump目
 - **工具分母 62**：语言表 `*_NAME` 去掉纹章/UI 键和 13 个非工具键（地图奖励、成就弹窗等在 Bay 表里，含本作已删除的 Dustpillo 残留字符串）。其中含互斥变体与进化替换款（Curveclaw↔Curvesickle、Claw Mirror↔Mirrors、Druid's Eye↔Eyes、Silkshot 三形态另一处：同一 `SILKSHOT_NAME`），靠存档 `Tools.savedData` 判定已持有。
 - **图鉴分母 266**：本机语言表 `NAME_*` 条目数（含 Sea of Sorrow DLC 新增条目如 Saltspore）。本体 Wiki 说 236 是不含 DLC 的口径，与存档 `EnemyJournalKillData` 按规范化内部键匹配。`HasBeenSeen` 是日志已查看标记，与击杀数无关；页面“已见”口径为 `HasBeenSeen 或 Kills>0`，生标记单列 `seen_in_journal`。
 - **背包**：念珠 `geo`、贝壳碎片 `ShellShards`、丝 `silk/silkMax`、面具 `health/maxHealth`、针等级 `nailUpgrades` → UI 表 `INV_NAME_NAIL{n}`、工具袋/工具包升级、工艺金属、跳蚤（`SavedFlea_*` 真值计数）、地图（`Has*Map` 真值计数）。
-- **委托**：存档内部名经别名表映射到 Quests 表的 `MQ_*` / `QUEST_*` 键，取官方中英标题、描述（达成条件）、交付说明和委托人地点；部分前置小记录官方表只有描述没有标题，保留英文原名。点开瓷砖可看条件弹窗。
+- **委托**：存档内部名经别名表映射到 Quests 表的 `MQ_*` / `QUEST_*` 键，取官方中英标题、描述（达成条件）、交付说明和委托人地点。
 
 ## 备注
 
